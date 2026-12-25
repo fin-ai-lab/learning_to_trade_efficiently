@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "learning-to-trade-efficiently"
+version = "0.1.0"
+description = "Code of 'Learning to Trade Efficiently with Financial World Models': a latent world model, a frozen return model and an end-to-end supervised model turned into intraday trades, compared at equal data and by training compute"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.3.0",
+    "pyarrow>=18.0.0",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.14",
+    "stable-finance[mds]",
+    "torch>=2.9.1",
+    "torchvision>=0.24.1",
+    "tqdm>=4.67.0",
+    "zstandard>=0.25.0",
+]
+
+[project.optional-dependencies]
+# scripts/v2/pull_wrds_spreads.py: the read-only pull from WRDS
+wrds = ["psycopg2-binary>=2.9"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "statsmodels>=0.14",        # one cross-check in tests/test_financial.py (skipped without it)
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["causal_fwm"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+stable-finance = { git = "https://github.com/galilai-group/stable-finance.git", rev = "f6e1ba92946fbc620f27ecedb56d5670c10cd954" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
